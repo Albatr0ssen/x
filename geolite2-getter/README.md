@@ -1,4 +1,4 @@
-# db-ip-getter
+# geolite2-getter
 
 Downloads and keeps MaxMind MMDB files up to date.
 
@@ -9,7 +9,7 @@ Downloads and keeps MaxMind MMDB files up to date.
 docker-compose up -d
 
 # Or run once
-docker-compose run --rm -e RUN_ONCE=true ip-getter
+docker-compose run --rm -e RUN_ONCE=true geolite2-getter
 ```
 
 ## Environment Variables
@@ -31,7 +31,7 @@ Add another service in your docker-compose that mounts the same `./db` directory
 
 ```yaml
 services:
-  ip-getter:
+  geolite2-getter:
     build: .
     volumes:
       - ./db:/app/db
@@ -50,7 +50,7 @@ services:
 For better isolation, hardlink the files to a separate directory:
 
 ```bash
-# After ip-getter has downloaded the files
+# After geolite2-getter has downloaded the files
 mkdir -p /data/geoip
 ln db/GeoLite2-City.mmdb /data/geoip/
 ln db/GeoLite2-ASN.mmdb /data/geoip/
