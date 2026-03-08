@@ -1,0 +1,13 @@
+services:
+  geolite2-getter:
+    build: .
+    container_name: geolite2-getter
+    user: "1000:1000"
+    volumes:
+      - ./db:/app/db
+    environment:
+      - CITY_DB_URL=https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-City.mmdb
+      - ASN_DB_URL=https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb
+      - CHECK_INTERVAL=1h
+      - RUN_ONCE=false
+    restart: unless-stopped
